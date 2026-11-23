@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import appeng.integration.modules.curios.CuriosIntegration;
 import appeng.menu.locator.ItemMenuHostLocator;
 import appeng.menu.locator.MenuLocators;
 
@@ -126,23 +127,24 @@ public class WUTHandler {
      */
     @Nullable
     public static ItemMenuHostLocator findTerminal(Player player, WTDefinition terminal) {
-        ItemMenuHostLocator locator = null;
-        // FIXME reintroduce curio compat once the ae2 curio integration is updated to work properly
-        /*-
-        var cap = player.getCapability(CuriosIntegration.ITEM_HANDLER);
-        if (cap != null) {
-            for (int i = 0; i < cap.size(); i++) {
-                var stack = cap.getResource(i).toStack();
-                if (!hasTerminal(stack, terminal)) continue;
-        
-                if (AE2wtlibAPI.isUniversalTerminal(stack)) {
-                    return MenuLocators.forCurioSlot(i);
-                } else if (locator == null) {
-                    locator = MenuLocators.forCurioSlot(i);
-                }
+        // we have pointers at Home
+        // pointers at Home:
+        @Nullable
+        ItemMenuHostLocator[] locator = new ItemMenuHostLocator[2];
+
+        CuriosIntegration.forEachStack(player, (slotType, i, stack) -> {
+            if (!hasTerminal(stack, terminal))
+                return;
+
+            if (locator[1] == null && AE2wtlibAPI.isUniversalTerminal(stack)) {
+                locator[1] = MenuLocators.forCurioSlot(slotType, i);
+            } else if (locator[1] == null && locator[0] == null) {
+                locator[0] = MenuLocators.forCurioSlot(slotType, i);
             }
+        });
+        if (locator[1] != null) {
+            return locator[1];
         }
-        */
 
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             var stack = player.getInventory().getItem(i);
@@ -151,11 +153,11 @@ public class WUTHandler {
 
             if (AE2wtlibAPI.isUniversalTerminal(stack)) {
                 return MenuLocators.forInventorySlot(i);
-            } else if (locator == null) {
-                locator = MenuLocators.forInventorySlot(i);
+            } else if (locator[0] == null) {
+                locator[0] = MenuLocators.forInventorySlot(i);
             }
         }
-        return locator;
+        return locator[0];
     }
 
     /**

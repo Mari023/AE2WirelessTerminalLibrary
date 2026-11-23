@@ -1,1 +1,1 @@
-
+- fix curios integration (#383)

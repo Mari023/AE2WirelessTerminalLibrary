@@ -9,6 +9,7 @@ plugins {
 val ae2Version: String by project
 val architecturyVersion: String by project
 val runtimeItemlistMod: String by project
+val runtimeCurio: String by project
 val jeiMinecraftVersion: String by project
 val jeiVersion: String by project
 val reiVersion: String by project
@@ -62,6 +63,10 @@ dependencies {
             runtimeOnly("dev.emi:emi-neoforge:${emiVersion}+${emiMinecraftVersion}")
             runtimeOnly("mezz.jei:jei-${jeiMinecraftVersion}-neoforge:${jeiVersion}")
         }
+    }
+    compileOnly("top.theillusivec4.curios:curios-neoforge:${curiosVersion}:api")
+    if (runtimeCurio.toBoolean()) {
+        runtimeOnly("top.theillusivec4.curios:curios-neoforge:${curiosVersion}")
     }
 
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
