@@ -35,6 +35,30 @@ public class AE2wtlibEvents {
      * @param setStack A callback for setting the final modified item stack
      */
     public static void restock(ServerPlayer player, ItemStack item, ItemStack now, Consumer<ItemStack> setStack) {
+        restock(player, item, now, setStack, item.getMaxStackSize(), true);
+    }
+
+    /**
+     * Replaces only what was used from a stack that is not in the player's inventory, without topping it up to a full
+     * stack.
+     * <p>
+     * Some mods fire {@code LivingEntityUseItemEvent.Finish} for food eaten from their own storage: Sophisticated
+     * Backpacks' feeding upgrade eats a one-item copy of a backpack stack, then stores the event's result back in the
+     * backpack and gives any overflow to the player. Topping that copy up to a full stack pulled a whole stack out of
+     * the ME system per bite and filled the player's inventory with it.
+     *
+     * @param item     The ItemStack as it was before it was used
+     * @param now      The ItemStack that is now there
+     * @param setStack A callback for setting the final modified item stack
+     */
+    public static void replaceUsed(ServerPlayer player, ItemStack item, ItemStack now, Consumer<ItemStack> setStack) {
+        // No sync packet: the stack is in no inventory slot, and syncing it would overwrite whichever slot happens
+        // to hold the same item on the client.
+        restock(player, item, now, setStack, item.getCount(), false);
+    }
+
+    private static void restock(ServerPlayer player, ItemStack item, ItemStack now, Consumer<ItemStack> setStack,
+            int target, boolean inInventory) {
         int count = now.getCount();
         if (player.isCreative())
             return;
@@ -55,7 +79,7 @@ public class AE2wtlibEvents {
         if (cTHandler.getTargetGrid().getStorageService() == null)
             return;
 
-        int toAdd = item.getMaxStackSize() - count;
+        int toAdd = target - count;
         if (toAdd == 0)
             return;
         if (!now.isEmpty() && !ItemStack.isSameItemSameComponents(item, now))
@@ -73,6 +97,8 @@ public class AE2wtlibEvents {
 
         item.setCount(count + (int) changed);
         setStack.accept(item);
+        if (!inInventory)
+            return;
 
         int slot = player.getInventory().findSlotMatchingUnusedItem(item);
         if (slot == -1) {

@@ -94,6 +94,13 @@ public class AE2wtlibForge {
         if (!(event.getEntity() instanceof ServerPlayer player))
             return;
 
+        // When the player eats from their hand, vanilla's LivingEntity.completeUsingItem passes the stack being used
+        // as the result. Any other result is food eaten from somewhere else (a backpack's feeding upgrade), so only
+        // replace what was eaten: see AE2wtlibEvents.replaceUsed.
+        if (event.getResultStack() != player.getUseItem()) {
+            AE2wtlibEvents.replaceUsed(player, event.getItem(), event.getResultStack(), event::setResultStack);
+            return;
+        }
         AE2wtlibEvents.restock(player, event.getItem(), event.getResultStack(), event::setResultStack);
     }
 
