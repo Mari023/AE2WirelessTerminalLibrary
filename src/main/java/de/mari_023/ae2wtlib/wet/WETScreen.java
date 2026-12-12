@@ -16,7 +16,7 @@ public class WETScreen extends PatternEncodingTermScreen<WETMenu> implements IUn
     public WETScreen(WETMenu container, Inventory playerInventory, Component title, ScreenStyle style) {
         super(container, playerInventory, title, style);
         if (getMenu().isWUT())
-            addToLeftToolbar(cycleTerminalButton());
+            addToLeftToolbar(addTerminalSelectionPanel(widgets, this::getGuiLeft, this::getGuiTop));
         upgradesPanel = addUpgradePanel(widgets, getMenu());
     }
 

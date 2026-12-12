@@ -2,11 +2,16 @@ package de.mari_023.ae2wtlib.api.terminal;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntSupplier;
+
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 
+import appeng.client.Point;
+import appeng.client.gui.ICompositeWidget;
 import appeng.client.gui.style.BackgroundGenerator;
 
 import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
@@ -175,6 +180,7 @@ final class TerminalSelectionButton extends IconButton {
         }
     }
 
+    @Nullable
     private WTDefinition terminalAt(double mouseX, double mouseY) {
         for (int i = 0; i < terminals.size(); i++) {
             int x = buttonX(i);
@@ -220,7 +226,7 @@ final class TerminalSelectionButton extends IconButton {
     }
 
     private int rows() {
-        return Math.max(1, Math.min(MAX_ROWS, terminals.size()));
+        return Math.clamp(1, terminals.size(), MAX_ROWS);
     }
 
     private int lastColumnYOffset(int index) {
@@ -228,5 +234,34 @@ final class TerminalSelectionButton extends IconButton {
         if (entries == 0 || index / rows() != columns() - 1)
             return 0;
         return (rows() - entries) * (BUTTON_HEIGHT + GAP) / 2;
+    }
+
+    public ICompositeWidget getICompositeWidget(IntSupplier left, IntSupplier top) {
+        return new TerminalSelectionCompositeWidget(left, top);
+    }
+
+    private final class TerminalSelectionCompositeWidget implements ICompositeWidget {
+        private final IntSupplier left;
+        private final IntSupplier top;
+
+        private TerminalSelectionCompositeWidget(IntSupplier left, IntSupplier top) {
+            this.left = left;
+            this.top = top;
+        }
+
+        @Override
+        public void setPosition(Point position) {}
+
+        @Override
+        public void setSize(int width, int height) {}
+
+        @Override
+        public Rect2i getBounds() {
+            if (menuOpen || alwaysVisible()) {
+                return new Rect2i(panelX() - left.getAsInt(), panelY() - top.getAsInt(), panelWidth(), panelHeight());
+            } else {
+                return new Rect2i(0, 0, 0, 0);
+            }
+        }
     }
 }

@@ -17,7 +17,7 @@ public class WATScreen extends PatternAccessTermScreen<WATMenu> implements IUniv
     public WATScreen(WATMenu container, Inventory playerInventory, Component title, ScreenStyle style) {
         super(container, playerInventory, title, style);
         if (getMenu().isWUT())
-            addToLeftToolbar(cycleTerminalButton());
+            addToLeftToolbar(addTerminalSelectionPanel(widgets, this::getGuiLeft, this::getGuiTop));
 
         upgradesPanel = addUpgradePanel(widgets, getMenu());
         if (getMenu().getToolbox().isPresent())

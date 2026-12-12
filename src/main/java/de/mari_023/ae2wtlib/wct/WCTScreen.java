@@ -25,7 +25,7 @@ public class WCTScreen extends CraftingTermScreen<WCTMenu> implements IUniversal
     public WCTScreen(WCTMenu container, Inventory playerInventory, Component title, ScreenStyle style) {
         super(container, playerInventory, title, style);
         if (getMenu().isWUT())
-            addToLeftToolbar(cycleTerminalButton());
+            addToLeftToolbar(addTerminalSelectionPanel(widgets, this::getGuiLeft, this::getGuiTop));
 
         IconButton wirelessTerminalSettingsButton = new IconButton(
                 btn -> switchToScreen(new WirelessTerminalSettingsScreen(this)), Icon.TERMINAL_SETTINGS);

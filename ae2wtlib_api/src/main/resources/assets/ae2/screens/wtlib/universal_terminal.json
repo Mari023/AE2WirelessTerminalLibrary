@@ -12,6 +12,8 @@
     "upgrades": {
       "left": -9999,
       "top": -9999
+    },
+    "terminalSelection": {
     }
   }
 }
