@@ -1,1 +1,2 @@
 - fix curios integration (#383)
+- restock only what was eaten when food is eaten outside the hand (#398)

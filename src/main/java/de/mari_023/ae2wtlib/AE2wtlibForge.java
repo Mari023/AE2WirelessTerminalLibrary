@@ -99,6 +99,13 @@ public class AE2wtlibForge {
         if (!(event.getEntity() instanceof ServerPlayer player))
             return;
 
+        // if the item isn't from the vanilla path, it may not be able to store a full stack,
+        // so only restock to how much there was before
+        if (event.getResultStack() != player.getUseItem()) {
+            AE2wtlibEvents.restock(player, event.getItem(), event.getResultStack(), event::setResultStack,
+                    event.getItem().getCount(), false);
+            return;
+        }
         AE2wtlibEvents.restock(player, event.getItem(), event.getResultStack(), event::setResultStack);
     }
 

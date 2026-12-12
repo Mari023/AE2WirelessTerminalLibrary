@@ -33,6 +33,21 @@ public class AE2wtlibEvents {
      * @param setStack A callback for setting the final modified item stack
      */
     public static void restock(ServerPlayer player, ItemStack item, ItemStack now, Consumer<ItemStack> setStack) {
+        restock(player, item, now, setStack, item.getMaxStackSize(), true);
+    }
+
+    /**
+     * Attempts to restock an item in a player's inventory from the ME system.
+     *
+     * @param player       The ServerPlayer
+     * @param item         The ItemStack that should be restocked
+     * @param now          The ItemStack that is now there
+     * @param setStack     A callback for setting the final modified item stack
+     * @param targetAmount The amount to restock to (Usually the max stack size)
+     * @param sync         Whether the result should be synchronized
+     */
+    public static void restock(ServerPlayer player, ItemStack item, ItemStack now, Consumer<ItemStack> setStack,
+            int targetAmount, boolean sync) {
         int count = now.getCount();
         if (player.isCreative())
             return;
@@ -50,7 +65,7 @@ public class AE2wtlibEvents {
         if (cTHandler.getTargetGrid().getStorageService() == null)
             return;
 
-        int toAdd = item.getMaxStackSize() - count;
+        int toAdd = targetAmount - count;
         if (toAdd == 0)
             return;
         if (!now.isEmpty() && !ItemStack.isSameItemSameComponents(item, now))
@@ -68,6 +83,8 @@ public class AE2wtlibEvents {
 
         item.setCount(count + (int) changed);
         setStack.accept(item);
+        if (!sync)
+            return;
 
         int slot = player.getInventory().findSlotMatchingItem(item);
         if (slot == -1) {
