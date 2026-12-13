@@ -226,7 +226,7 @@ final class TerminalSelectionButton extends IconButton {
     }
 
     private int rows() {
-        return Math.clamp(1, terminals.size(), MAX_ROWS);
+        return Math.clamp(terminals.size(), 1, MAX_ROWS);
     }
 
     private int lastColumnYOffset(int index) {
