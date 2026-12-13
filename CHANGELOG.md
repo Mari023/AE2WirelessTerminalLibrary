@@ -1,1 +1,1 @@
-- fix crash when opening the terminal selector (#399)
+
