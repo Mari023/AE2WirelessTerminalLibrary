@@ -2,7 +2,7 @@ package de.mari_023.ae2wtlib.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.gui.Font;
+
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +26,8 @@ public class HudMixin {
     private Minecraft minecraft;
 
     @WrapOperation(method = "extractSlot(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V"))
-    public void restockOverlay(GuiGraphicsExtractor graphics, Font font, ItemStack itemStack, int x, int y, Operation<Void> original) {
+    public void restockOverlay(GuiGraphicsExtractor graphics, Font font, ItemStack itemStack, int x, int y,
+            Operation<Void> original) {
         String number = ae2wtlib$restockOverlay(itemStack);
         if (number.isEmpty()) {
             original.call(graphics, font, itemStack, x, y);

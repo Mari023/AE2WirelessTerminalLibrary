@@ -1,8 +1,9 @@
 package de.mari_023.ae2wtlib.api.gui;
 
+import net.minecraft.world.inventory.Slot;
+
 import appeng.menu.SlotSemantic;
 import appeng.menu.SlotSemantics;
-import net.minecraft.world.inventory.Slot;
 
 public class AE2wtlibSlotSemantics {
     private AE2wtlibSlotSemantics() {}
