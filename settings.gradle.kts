@@ -12,6 +12,12 @@ plugins {
 dependencyResolutionManagement {
     repositories {
         mavenLocal()
+        maven("https://central.sonatype.com/repository/maven-snapshots/") {
+            mavenContent {
+                snapshotsOnly()
+                includeGroup("org.appliedenergistics")
+            }
+        }
         mavenCentral()
         maven {
             url = uri("https://maven.blamejared.com/")

@@ -44,7 +44,7 @@ public class IconButton extends Button implements ITooltip {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         if (!visible)
             return;
 

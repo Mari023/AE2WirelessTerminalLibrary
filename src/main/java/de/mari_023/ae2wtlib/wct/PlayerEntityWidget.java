@@ -3,7 +3,7 @@ package de.mari_023.ae2wtlib.wct;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -16,11 +16,9 @@ public class PlayerEntityWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, getX(), getY(), getX() + 75 - 26 - 3,
-                getY() + 78 - 8, 30, 0.0625F,
-                mouseX,
-                mouseY, entity);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics, getX(), getY(), getX() + 75 - 26 - 3,
+                getY() + 78 - 8, 30, 0.0625F, entity);
     }
 
     @Override

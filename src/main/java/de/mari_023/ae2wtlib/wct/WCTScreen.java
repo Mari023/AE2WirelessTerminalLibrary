@@ -7,8 +7,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.Slot;
 
+import appeng.client.gui.AESlotWidget;
 import appeng.client.gui.me.items.CraftingTermScreen;
 import appeng.client.gui.style.ScreenStyle;
 
@@ -81,21 +81,21 @@ public class WCTScreen extends CraftingTermScreen<WCTMenu> implements IUniversal
      * This overrides the base-class method through some access transformer hackery...
      */
     @Override
-    public void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-        if (slot instanceof ArmorSlot armorSlot) {
-            extractArmorSlot(graphics, armorSlot, mouseX, mouseY);
+    public void extractSlot(GuiGraphicsExtractor graphics, AESlotWidget slotWidget) {
+        if (slotWidget.slot() instanceof ArmorSlot armorSlot) {
+            extractArmorSlot(graphics, slotWidget, armorSlot);
         } else {
-            super.extractSlot(graphics, slot, mouseX, mouseY);
+            super.extractSlot(graphics, slotWidget);
         }
     }
 
-    private void extractArmorSlot(GuiGraphicsExtractor graphics, ArmorSlot s, int mouseX, int mouseY) {
+    private void extractArmorSlot(GuiGraphicsExtractor graphics, AESlotWidget slotWidget, ArmorSlot s) {
         var is = s.getItem();
 
         if (is.isEmpty() && s.isSlotEnabled()) {
             s.icon().blit(graphics, s.x, s.y, s.getOpacityOfIcon());
         }
 
-        super.extractSlot(graphics, s, mouseX, mouseY);
+        super.extractSlot(graphics, slotWidget);
     }
 }

@@ -156,8 +156,6 @@ public class AE2wtlibForge {
 
     @SubscribeEvent
     public static void handle(ArrowLooseEvent event) {
-        if (!event.hasAmmo())
-            return;
         if (!(event.getEntity() instanceof ServerPlayer player))
             return;
         ItemStack projectile = player.getProjectile(event.getBow());

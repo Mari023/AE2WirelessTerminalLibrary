@@ -1,11 +1,12 @@
 package de.mari_023.ae2wtlib;
 
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import appeng.api.features.GridLinkables;
 import appeng.api.features.HotkeyAction;
@@ -37,7 +38,7 @@ import de.mari_023.ae2wtlib.wut.recipe.Upgrade;
 
 public class AE2wtlib {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister
-            .create(NeoForgeRegistries.ATTACHMENT_TYPES, AE2wtlibAPI.MOD_NAME);
+            .create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, AE2wtlibAPI.MOD_NAME);
 
     public static void registerTerminals() {
         AddTerminalEvent.register((event -> {
@@ -97,13 +98,19 @@ public class AE2wtlib {
         Registry.register(BuiltInRegistries.MENU, TrashMenu.ID, TrashMenu.TYPE);
     }
 
-    public static void registerScreens(RegisterMenuScreensEvent event) {
-        InitScreens.register(event, WCTMenu.TYPE, WCTScreen::new, "/screens/wtlib/wireless_crafting_terminal.json");
-        InitScreens.register(event, WETMenu.TYPE, WETScreen::new,
-                "/screens/wtlib/wireless_pattern_encoding_terminal.json");
-        InitScreens.register(event, WATMenu.TYPE, WATScreen::new,
-                "/screens/wtlib/wireless_pattern_access_terminal.json");
-        InitScreens.register(event, MagnetMenu.TYPE, MagnetScreen::new, "/screens/wtlib/magnet.json");
-        InitScreens.register(event, TrashMenu.TYPE, TrashScreen::new, "/screens/wtlib/trash.json");
+    public static void registerScreens(RegisterEvent event) {
+        event.register(ClientRegistries.MENU_SCREEN, helper -> {
+            InitScreens.ScreenRegistrar registrar = (type, constructor) -> helper
+                    .register(BuiltInRegistries.MENU.getKey(type), constructor);
+
+            InitScreens.register(registrar, WCTMenu.TYPE, WCTScreen::new,
+                    "/screens/wtlib/wireless_crafting_terminal.json");
+            InitScreens.register(registrar, WETMenu.TYPE, WETScreen::new,
+                    "/screens/wtlib/wireless_pattern_encoding_terminal.json");
+            InitScreens.register(registrar, WATMenu.TYPE, WATScreen::new,
+                    "/screens/wtlib/wireless_pattern_access_terminal.json");
+            InitScreens.register(registrar, MagnetMenu.TYPE, MagnetScreen::new, "/screens/wtlib/magnet.json");
+            InitScreens.register(registrar, TrashMenu.TYPE, TrashScreen::new, "/screens/wtlib/trash.json");
+        });
     }
 }
