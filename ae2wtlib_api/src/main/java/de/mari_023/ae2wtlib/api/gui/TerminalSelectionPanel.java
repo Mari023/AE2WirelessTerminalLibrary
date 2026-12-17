@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import appeng.client.gui.widgets.PanelBlitter;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.Rect2i;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -13,7 +13,6 @@ import appeng.client.Hotkeys;
 import appeng.client.Point;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.ICompositeWidget;
-import appeng.client.gui.Rects;
 import appeng.client.gui.WidgetContainer;
 import appeng.client.gui.widgets.VerticalButtonBar;
 import appeng.core.network.serverbound.HotkeyPacket;
@@ -29,6 +28,7 @@ public class TerminalSelectionPanel implements ICompositeWidget {
     private static final int MAX_ROWS = 3;
     private static final int GAP = 2;
     private static final int PADDING = 3;
+    private static final int BOTTOM_PADDING = 6;
 
     // The screen origin in window space
     private Point screenOrigin = Point.ZERO;
@@ -67,7 +67,8 @@ public class TerminalSelectionPanel implements ICompositeWidget {
 
     @Override
     public Rect2i getBounds() {
-        return new Rect2i(x(), y(), width(), height());
+        return new Rect2i(x() - PADDING - screenOrigin.getX(), y() - PADDING - screenOrigin.getY(),
+                PADDING + width(), PADDING + height() + BOTTOM_PADDING);
     }
 
     @Override
@@ -90,26 +91,9 @@ public class TerminalSelectionPanel implements ICompositeWidget {
     }
 
     @Override
-    public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
-        int x = x() - PADDING;
-        int y = y() - PADDING;
-        if (columns() == 1) {
-            LegacyIcon.TERMINAL_SWITCHER_SINGLE.blit(guiGraphics, x, y);
-            return;
-        }
-        LegacyIcon.TERMINAL_SWITCHER_BORDER.blit(guiGraphics, x, y);
-        x += LegacyIcon.TERMINAL_SWITCHER_BORDER.width();
-        for (int i = 1; i < columns(); i++) {
-            LegacyIcon.TERMINAL_SWITCHER_MIDDLE.blit(guiGraphics, x, y);
-            x += LegacyIcon.TERMINAL_SWITCHER_MIDDLE.width();
-        }
-        LegacyIcon.TERMINAL_SWITCHER_TRANSITION.blit(guiGraphics, x, y);
-    }
-
-    @Override
-    public void addExclusionZones(List<Rect2i> exclusionZones, Rect2i screenBounds) {
-        // Use a bit of a margin around the zone to avoid things looking too cramped
-        exclusionZones.add(Rects.expand(getBounds(), PADDING));
+    public void addBackgroundPanels(PanelBlitter panels) {
+        var b = getBounds();
+        panels.addBounds(b.getX(), b.getY(), b.getWidth(), b.getHeight());
     }
 
     private int x() {

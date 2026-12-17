@@ -16,7 +16,6 @@ import appeng.hotkeys.HotkeyActions;
 import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
 import de.mari_023.ae2wtlib.api.AE2wtlibComponents;
 import de.mari_023.ae2wtlib.api.TextConstants;
-import de.mari_023.ae2wtlib.api.gui.LegacyIcon;
 import de.mari_023.ae2wtlib.api.terminal.Ae2wtlibLocatingService;
 import de.mari_023.ae2wtlib.api.terminal.ItemWT;
 
