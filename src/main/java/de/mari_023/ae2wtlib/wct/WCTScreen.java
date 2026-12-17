@@ -82,9 +82,6 @@ public class WCTScreen extends CraftingTermScreen<WCTMenu> implements IUniversal
         return (WTMenuHost) getMenu().getHost();
     }
 
-    /**
-     * This overrides the base-class method through some access transformer hackery...
-     */
     @Override
     public void extractSlot(GuiGraphicsExtractor graphics, AESlotWidget slotWidget) {
         if (slotWidget.slot() instanceof ArmorSlot armorSlot) {

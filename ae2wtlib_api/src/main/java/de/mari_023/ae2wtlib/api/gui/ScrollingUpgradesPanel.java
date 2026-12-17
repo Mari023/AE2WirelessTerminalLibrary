@@ -1,13 +1,12 @@
 package de.mari_023.ae2wtlib.api.gui;
 
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+import appeng.client.gui.widgets.PanelBlitter;
+import appeng.core.AppEng;
 import org.jetbrains.annotations.Nullable;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
@@ -27,15 +26,12 @@ import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
 public class ScrollingUpgradesPanel implements ICompositeWidget {
     private static final int SLOT_SIZE = 18;
     private static final int PADDING = 5;
-    private static final int SCROLLBAR_WIDTH = 5;
+    private static final int BOTTOM_PADDING = 6;
+    private static final int SCROLLBAR_WIDTH = 6;
 
     private final List<Slot> slots;
     private final Supplier<IUpgradeInventory> upgrades;
 
-    // The screen origin in window space (used to layout slots)
-    private Point screenOrigin = Point.ZERO;
-
-    // Relative to current screen origin (not window)
     private int x;
     private int y;
 
@@ -51,7 +47,7 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
         tooltips = Upgrades.getTooltipLinesForMachine(upgradeableObject.getUpgrades().getUpgradableItem());
         tooltips.addFirst(GuiText.CompatibleUpgrades.text());
 
-        scrollbar = widgets.addScrollBar("upgradeScrollbar", Scrollbar.SMALL);
+        scrollbar = widgets.addScrollBar("upgradeScrollbar", Scrollbar.SMALL.withTrack(AppEng.makeId("inset"), 5));
         scrollbar.setCaptureMouseWheel(false);
         setScrollbarRange();
     }
@@ -92,14 +88,9 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
      */
     @Override
     public Rect2i getBounds() {
-        int height = 2 * PADDING + getVisibleSlotCount() * SLOT_SIZE;
-        int width = 2 * PADDING + SLOT_SIZE + (scrolling() ? SCROLLBAR_WIDTH : 0);
+        int height = PADDING + getVisibleSlotCount() * SLOT_SIZE + BOTTOM_PADDING;
+        int width = PADDING + SLOT_SIZE + (scrolling() ? SCROLLBAR_WIDTH : 0);
         return new Rect2i(x, y, width, height);
-    }
-
-    @Override
-    public void populateScreen(Consumer<AbstractWidget> addWidget, Rect2i bounds, AEBaseScreen<?> screen) {
-        screenOrigin = Point.fromTopLeft(bounds);
     }
 
     @Override
@@ -134,28 +125,9 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
     }
 
     @Override
-    public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
-        int slotCount = getVisibleSlotCount();
-        if (slotCount <= 0) {
-            return;
-        }
-
-        // This is the absolute x,y coord of the first slot within the panel
-        int slotOriginX = screenOrigin.getX() + x;
-        int slotOriginY = screenOrigin.getY() + y + PADDING;
-        UpgradeBackground bg = UpgradeBackground.get(scrolling());
-
-        bg.top().blit(guiGraphics, slotOriginX, slotOriginY - PADDING);
-        for (int i = 1; i < slotCount - 1; i++) {
-            bg.middle().blit(guiGraphics, slotOriginX, slotOriginY + i * SLOT_SIZE);
-        }
-        bg.bottom().blit(guiGraphics, slotOriginX, slotOriginY + (slotCount - 1) * SLOT_SIZE);
-    }
-
-    @Override
-    public void addExclusionZones(List<Rect2i> exclusionZones, Rect2i screenBounds) {
-        // Use a bit of a margin around the zone to avoid things looking too cramped
-        exclusionZones.add(Rects.expand(Rects.move(getBounds(), screenBounds.getX(), screenBounds.getY()), 2));
+    public void addBackgroundPanels(PanelBlitter panels) {
+        var b = getBounds();
+        panels.addBounds(b.getX(), b.getY(), b.getWidth(), b.getHeight());
     }
 
     @Nullable
