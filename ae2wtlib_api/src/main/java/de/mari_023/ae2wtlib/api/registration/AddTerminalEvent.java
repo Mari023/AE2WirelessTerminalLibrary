@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.world.inventory.MenuType;
 
-import de.mari_023.ae2wtlib.api.gui.Icon;
 import de.mari_023.ae2wtlib.api.terminal.ItemWT;
 
 public final class AddTerminalEvent {
@@ -48,7 +48,7 @@ public final class AddTerminalEvent {
      */
     @Contract(value = "_, _, _, _, _ -> new", pure = true)
     public WTDefinitionBuilder builder(String terminalName, WTDefinition.WTMenuHostFactory WTMenuHostFactory,
-            MenuType<?> menuType, ItemWT item, Icon icon) {
-        return new WTDefinitionBuilder(this, terminalName, WTMenuHostFactory, menuType, item, icon);
+            MenuType<?> menuType, ItemWT item, Identifier iconSprite) {
+        return new WTDefinitionBuilder(this, terminalName, WTMenuHostFactory, menuType, item, iconSprite);
     }
 }

@@ -24,8 +24,8 @@ import de.mari_023.ae2wtlib.api.terminal.WTMenuHost;
 import de.mari_023.ae2wtlib.api.terminal.WUTHandler;
 
 public class TerminalSelectionPanel implements ICompositeWidget {
-    private static final int BUTTON_WIDTH = Icon.TOOLBAR_BUTTON_BACKGROUND.width();
-    private static final int BUTTON_HEIGHT = Icon.TOOLBAR_BUTTON_BACKGROUND.height();
+    private static final int BUTTON_WIDTH = IconButton.ButtonType.NORMAL.width;
+    private static final int BUTTON_HEIGHT = IconButton.ButtonType.NORMAL.height;
     private static final int MAX_ROWS = 3;
     private static final int GAP = 2;
     private static final int PADDING = 3;
@@ -46,7 +46,7 @@ public class TerminalSelectionPanel implements ICompositeWidget {
                 if (hotkey == null)
                     return;
                 ClientPacketDistributor.sendToServer(new HotkeyPacket(hotkey));
-            }, terminal.icon()).withTooltip(terminal.formattedName());
+            }, terminal.iconSprite()).withTooltip(terminal.formattedName());
             buttons.add(button);
         }
     }
@@ -94,16 +94,16 @@ public class TerminalSelectionPanel implements ICompositeWidget {
         int x = x() - PADDING;
         int y = y() - PADDING;
         if (columns() == 1) {
-            Icon.TERMINAL_SWITCHER_SINGLE.blit(guiGraphics, x, y);
+            LegacyIcon.TERMINAL_SWITCHER_SINGLE.blit(guiGraphics, x, y);
             return;
         }
-        Icon.TERMINAL_SWITCHER_BORDER.blit(guiGraphics, x, y);
-        x += Icon.TERMINAL_SWITCHER_BORDER.width();
+        LegacyIcon.TERMINAL_SWITCHER_BORDER.blit(guiGraphics, x, y);
+        x += LegacyIcon.TERMINAL_SWITCHER_BORDER.width();
         for (int i = 1; i < columns(); i++) {
-            Icon.TERMINAL_SWITCHER_MIDDLE.blit(guiGraphics, x, y);
-            x += Icon.TERMINAL_SWITCHER_MIDDLE.width();
+            LegacyIcon.TERMINAL_SWITCHER_MIDDLE.blit(guiGraphics, x, y);
+            x += LegacyIcon.TERMINAL_SWITCHER_MIDDLE.width();
         }
-        Icon.TERMINAL_SWITCHER_TRANSITION.blit(guiGraphics, x, y);
+        LegacyIcon.TERMINAL_SWITCHER_TRANSITION.blit(guiGraphics, x, y);
     }
 
     @Override

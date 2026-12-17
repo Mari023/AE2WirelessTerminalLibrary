@@ -3,6 +3,7 @@ package de.mari_023.ae2wtlib.api.registration;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.Codec;
 
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
@@ -15,7 +16,7 @@ import appeng.hotkeys.HotkeyActions;
 import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
 import de.mari_023.ae2wtlib.api.AE2wtlibComponents;
 import de.mari_023.ae2wtlib.api.TextConstants;
-import de.mari_023.ae2wtlib.api.gui.Icon;
+import de.mari_023.ae2wtlib.api.gui.LegacyIcon;
 import de.mari_023.ae2wtlib.api.terminal.Ae2wtlibLocatingService;
 import de.mari_023.ae2wtlib.api.terminal.ItemWT;
 
@@ -25,7 +26,7 @@ public class WTDefinitionBuilder {
     private final WTDefinition.WTMenuHostFactory wTMenuHostFactory;
     private final MenuType<?> menuType;
     private final ItemWT item;
-    private final Icon icon;
+    private final Identifier iconSprite;
     private String hotkeyName;
     @Nullable
     private DataComponentType<Unit> componentType;
@@ -33,7 +34,7 @@ public class WTDefinitionBuilder {
     private int upgradeCount;
 
     WTDefinitionBuilder(AddTerminalEvent event, String terminalName,
-            WTDefinition.WTMenuHostFactory wTMenuHostFactory, MenuType<?> menuType, ItemWT item, Icon icon) {
+            WTDefinition.WTMenuHostFactory wTMenuHostFactory, MenuType<?> menuType, ItemWT item, Identifier iconSprite) {
         this.event = event;
         this.name = terminalName;
         this.wTMenuHostFactory = wTMenuHostFactory;
@@ -43,7 +44,7 @@ public class WTDefinitionBuilder {
         this.hotkeyName = "wireless_" + terminalName + "_terminal";
         this.translationKey = item.getDescriptionId();
         this.upgradeCount = 2;
-        this.icon = icon;
+        this.iconSprite = iconSprite;
     }
 
     /**
@@ -62,7 +63,7 @@ public class WTDefinitionBuilder {
         WTDefinition wtDefinition = new WTDefinition(name, item::tryOpen, wTMenuHostFactory, menuType, item,
                 AE2wtlibAPI.makeWUT(componentType),
                 TextConstants.formatTerminalName(translationKey), translationKey, hotkeyName, componentType,
-                upgradeCount, icon);
+                upgradeCount, iconSprite);
 
         HotkeyActions.register(new Ae2wtlibLocatingService(wtDefinition), hotkeyName);
 

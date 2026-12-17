@@ -7,6 +7,7 @@ import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,7 +27,6 @@ import appeng.menu.ISubMenu;
 import appeng.menu.locator.ItemMenuHostLocator;
 
 import de.mari_023.ae2wtlib.api.AE2wtlibComponents;
-import de.mari_023.ae2wtlib.api.gui.Icon;
 import de.mari_023.ae2wtlib.api.terminal.ItemWT;
 import de.mari_023.ae2wtlib.api.terminal.ItemWUT;
 import de.mari_023.ae2wtlib.api.terminal.WTMenuHost;
@@ -35,7 +35,7 @@ public record WTDefinition(String terminalName, ContainerOpener containerOpener,
         MenuType<?> menuType, ItemWT item, @Nullable ItemStackTemplate universalTerminal,
         MutableComponent formattedName,
         String translationKey,
-        String hotkeyName, DataComponentType<Unit> componentType, int upgradeCount, Icon icon) {
+        String hotkeyName, DataComponentType<Unit> componentType, int upgradeCount, Identifier iconSprite) {
     @FunctionalInterface
     public interface ContainerOpener {
         boolean tryOpen(Player player, ItemMenuHostLocator locator, boolean returningFromSubmenu);

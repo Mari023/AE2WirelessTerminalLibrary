@@ -1,0 +1,131 @@
+[
+  {
+    "filename": "BUTTON_BACKGROUND.png",
+    "x": 63,
+    "y": 0,
+    "w": 16,
+    "h": 17
+  },
+  {
+    "filename": "BUTTON_BACKGROUND_HOVERED.png",
+    "x": 95,
+    "y": 1,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "BUTTON_BACKGROUND_FOCUSED.png",
+    "x": 79,
+    "y": 0,
+    "w": 16,
+    "h": 17
+  },
+  {
+    "filename": "MAGNET.png",
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "TRASH.png",
+    "x": 0,
+    "y": 32,
+    "w": 16,
+    "h": 16
+  },
+
+  {
+    "filename": "PATTERN_ACCESS.png",
+    "x": 16,
+    "y": 0,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "PATTERN_ENCODING.png",
+    "x": 16,
+    "y": 16,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "CRAFTING.png",
+    "x": 16,
+    "y": 32,
+    "w": 16,
+    "h": 16
+  },
+
+  {
+    "filename": "NO.png",
+    "x": 32,
+    "y": 0,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "YES.png",
+    "x": 32,
+    "y": 16,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "UP.png",
+    "x": 32,
+    "y": 32,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "DOWN.png",
+    "x": 32,
+    "y": 48,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "SWITCH.png",
+    "x": 32,
+    "y": 64,
+    "w": 16,
+    "h": 16
+  },
+
+  {
+    "filename": "EMPTY_ARMOR_SLOT_HELMET.png",
+    "x": 112,
+    "y": 0,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "EMPTY_ARMOR_SLOT_CHESTPLATE.png",
+    "x": 112,
+    "y": 16,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "EMPTY_ARMOR_SLOT_LEGGINGS.png",
+    "x": 112,
+    "y": 32,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "EMPTY_ARMOR_SLOT_BOOTS.png",
+    "x": 112,
+    "y": 48,
+    "w": 16,
+    "h": 16
+  },
+  {
+    "filename": "EMPTY_ARMOR_SLOT_SHIELD.png",
+    "x": 112,
+    "y": 64,
+    "w": 16,
+    "h": 16
+  }
+]
