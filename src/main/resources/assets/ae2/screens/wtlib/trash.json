@@ -4,9 +4,9 @@
     "../common/common.json",
     "../common/player_inventory.json"
   ],
-  "background": {
-    "texture": "ae2wtlib:textures/guis/trash.png",
-    "srcRect": [0, 0, 176, 195]
+  "generatedBackground": {
+    "width": 176,
+    "height": 169
   },
   "slots": {
     "AE2WTLIB_TRASH": {
@@ -16,12 +16,12 @@
     },
     "PLAYER_INVENTORY": {
       "left": 8,
-      "bottom": 110,
+      "bottom": 84,
       "grid": "BREAK_AFTER_9COLS"
     },
     "PLAYER_HOTBAR": {
       "left": 8,
-      "bottom": 52,
+      "bottom": 26,
       "grid": "HORIZONTAL"
     }
   },
@@ -41,7 +41,7 @@
       },
       "position": {
         "left": 8,
-        "bottom": 121
+        "bottom": 95
       }
     }
   },

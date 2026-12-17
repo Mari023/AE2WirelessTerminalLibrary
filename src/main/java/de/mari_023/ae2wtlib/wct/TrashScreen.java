@@ -13,7 +13,6 @@ public class TrashScreen extends AEBaseScreen<TrashMenu> {
         AESubScreen.addBackButton(menu, "back", widgets);
     }
 
-    // Added to remove the VerticalButtonBar for this Screen - Rid
     @Override
     protected boolean shouldAddToolbar() {
         return false;
