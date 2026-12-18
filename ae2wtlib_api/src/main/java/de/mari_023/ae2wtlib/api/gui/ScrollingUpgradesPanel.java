@@ -26,8 +26,9 @@ import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
 public class ScrollingUpgradesPanel implements ICompositeWidget {
     private static final int SLOT_SIZE = 18;
     private static final int PADDING = 5;
-    private static final int BOTTOM_PADDING = 6;
-    private static final int SCROLLBAR_WIDTH = 6;
+    private static final int BOTTOM_PADDING = 7;
+    private static final int SCROLLBAR_WIDTH = 7;
+    private static final int SCROLLBAR_TRACK_WIDTH = 5;
 
     private final List<Slot> slots;
     private final Supplier<IUpgradeInventory> upgrades;
@@ -47,7 +48,7 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
         tooltips = Upgrades.getTooltipLinesForMachine(upgradeableObject.getUpgrades().getUpgradableItem());
         tooltips.addFirst(GuiText.CompatibleUpgrades.text());
 
-        scrollbar = widgets.addScrollBar("upgradeScrollbar", Scrollbar.SMALL.withTrack(AppEng.makeId("inset"), 5));
+        scrollbar = widgets.addScrollBar("upgradeScrollbar", Scrollbar.SMALL.withTrack(AppEng.makeId("inset"), SCROLLBAR_TRACK_WIDTH));
         scrollbar.setCaptureMouseWheel(false);
         setScrollbarRange();
     }
