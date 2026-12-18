@@ -1,7 +1,7 @@
 {
   "$schema": "schema.json",
   "includes": [
-    "../terminals/crafting_terminal.json",
+    "../terminals/terminal.json",
     "universal_terminal.json"
   ],
   "slots": {
@@ -56,9 +56,14 @@
     }
   },
   "terminalStyle": {
-    "bottom": {
-      "texture": "ae2wtlib:textures/guis/crafting.png",
-      "srcRect": [0, 0, 195, 184]
+    "bottomHeight": 184,
+    "gridBottomMargin": 95
+  },
+  "sprites": {
+    "craftingGrid": {
+      "sprite": "ae2wtlib:background_crafting",
+      "left": 25,
+      "bottom": 170
     }
   },
   "widgets": {
