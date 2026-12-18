@@ -28,7 +28,7 @@ public class TerminalSelectionPanel implements ICompositeWidget {
     private static final int MAX_ROWS = 3;
     private static final int GAP = 2;
     private static final int PADDING = 3;
-    private static final int BOTTOM_PADDING = 6;
+    private static final int BOTTOM_PADDING = 5;
 
     // The screen origin in window space
     private Point screenOrigin = Point.ZERO;
