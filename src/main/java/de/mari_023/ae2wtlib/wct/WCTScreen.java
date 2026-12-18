@@ -3,8 +3,8 @@ package de.mari_023.ae2wtlib.wct;
 import java.util.Objects;
 
 import appeng.client.gui.style.Blitter;
-import appeng.util.Icon;
-import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcon;
+import appeng.util.Icons;
+import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
@@ -22,8 +22,6 @@ import de.mari_023.ae2wtlib.api.gui.ScrollingUpgradesPanel;
 import de.mari_023.ae2wtlib.api.terminal.IUniversalTerminalCapable;
 import de.mari_023.ae2wtlib.api.terminal.WTMenuHost;
 
-import javax.swing.*;
-
 public class WCTScreen extends CraftingTermScreen<WCTMenu> implements IUniversalTerminalCapable {
     private final IconButton magnetCardMenuButton;
     private final ScrollingUpgradesPanel upgradesPanel;
@@ -34,15 +32,15 @@ public class WCTScreen extends CraftingTermScreen<WCTMenu> implements IUniversal
             addTerminalSelectionPanel(widgets);
 
         IconButton wirelessTerminalSettingsButton = new IconButton(
-                _ -> switchToScreen(new WirelessTerminalSettingsScreen(this)), Icon.COG.getSprite());
+                _ -> switchToScreen(new WirelessTerminalSettingsScreen(this)), Icons.COG);
         widgets.add("wirelessTerminalSettingsButton", wirelessTerminalSettingsButton);
         wirelessTerminalSettingsButton.setMessage(TextConstants.TERMINAL_SETTINGS);
 
-        magnetCardMenuButton = new IconButton(_ -> getMenu().openMagnetMenu(), AE2wtlibIcon.MAGNET);
+        magnetCardMenuButton = new IconButton(_ -> getMenu().openMagnetMenu(), AE2wtlibIcons.MAGNET);
         widgets.add("magnetCardMenuButton", magnetCardMenuButton);
         magnetCardMenuButton.setMessage(TextConstants.MAGNET_FILTER);
 
-        IconButton trashButton = new IconButton(_ -> getMenu().openTrashMenu(), AE2wtlibIcon.TRASH);
+        IconButton trashButton = new IconButton(_ -> getMenu().openTrashMenu(), AE2wtlibIcons.TRASH);
         widgets.add("trashButton", trashButton);
         trashButton.setMessage(TextConstants.TRASH);
 
@@ -95,7 +93,7 @@ public class WCTScreen extends CraftingTermScreen<WCTMenu> implements IUniversal
         var is = s.getItem();
 
         if (is.isEmpty() && s.isSlotEnabled()) {
-            Blitter.guiSprite(s.icon().getSprite()).dest(s.x, s.y).colorArgb(ARGB.white(s.getOpacityOfIcon())).blit(graphics);
+            Blitter.guiSprite(s.icon()).dest(s.x, s.y).colorArgb(ARGB.white(s.getOpacityOfIcon())).blit(graphics);
         }
 
         super.extractSlot(graphics, slotWidget);

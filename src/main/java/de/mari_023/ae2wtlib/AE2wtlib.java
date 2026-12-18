@@ -1,6 +1,6 @@
 package de.mari_023.ae2wtlib;
 
-import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcon;
+import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -43,14 +43,14 @@ public class AE2wtlib {
     public static void registerTerminals() {
         AddTerminalEvent.register((event -> {
             event.builder("crafting", WCTMenuHost::new, WCTMenu.TYPE,
-                    (ItemWCT) AE2wtlibItems.WIRELESS_CRAFTING_TERMINAL.asItem(), AE2wtlibIcon.CRAFTING.getSprite())
+                    (ItemWCT) AE2wtlibItems.WIRELESS_CRAFTING_TERMINAL.asItem(), AE2wtlibIcons.CRAFTING)
                     .hotkeyName(HotkeyAction.WIRELESS_TERMINAL)
                     .addTerminal();
             event.builder("pattern_encoding", WETMenuHost::new, WETMenu.TYPE,
-                    AE2wtlibItems.PATTERN_ENCODING_TERMINAL.asItem(), AE2wtlibIcon.PATTERN_ENCODING.getSprite())
+                    AE2wtlibItems.PATTERN_ENCODING_TERMINAL.asItem(), AE2wtlibIcons.PATTERN_ENCODING)
                     .addTerminal();
             event.builder("pattern_access", WATMenuHost::new, WATMenu.TYPE,
-                    AE2wtlibItems.PATTERN_ACCESS_TERMINAL.asItem(), AE2wtlibIcon.PATTERN_ACCESS.getSprite())
+                    AE2wtlibItems.PATTERN_ACCESS_TERMINAL.asItem(), AE2wtlibIcons.PATTERN_ACCESS)
                     .addTerminal();
         }));
     }

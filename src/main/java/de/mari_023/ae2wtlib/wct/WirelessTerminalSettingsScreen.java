@@ -1,5 +1,6 @@
 package de.mari_023.ae2wtlib.wct;
 
+import appeng.util.Icons;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -7,7 +8,6 @@ import appeng.client.gui.AESubScreen;
 import appeng.client.gui.widgets.AECheckbox;
 import appeng.client.gui.widgets.TabButton;
 import appeng.menu.SlotSemantics;
-import appeng.util.Icon;
 
 import de.mari_023.ae2wtlib.AE2wtlibAdditionalComponents;
 import de.mari_023.ae2wtlib.api.AE2wtlibComponents;
@@ -29,7 +29,7 @@ public class WirelessTerminalSettingsScreen extends AESubScreen<WCTMenu, WCTScre
     public WirelessTerminalSettingsScreen(WCTScreen parent) {
         super(parent, "/screens/wtlib/wireless_terminal_settings.json");
         widgets.add("back",
-                new TabButton(Icon.BACK, menu.getHost().getMainMenuIcon().getHoverName(), _ -> returnToParent()));
+                new TabButton(Icons.BACK, menu.getHost().getMainMenuIcon().getHoverName(), _ -> returnToParent()));
 
         pickBlock.setSelected(stack().getOrDefault(AE2wtlibComponents.PICK_BLOCK, false));
         craftIfMissing.setSelected(stack().getOrDefault(AE2wtlibComponents.CRAFT_IF_MISSING, false));

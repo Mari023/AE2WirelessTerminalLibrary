@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 
 import appeng.client.gui.style.Blitter;
-import appeng.util.Icon;
+import appeng.util.Icons;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
@@ -38,12 +38,8 @@ public class IconButton extends Button implements ITooltip {
         }
     }
 
-    public IconButton(OnPress onPress, AE2wtlibIcon icon) {
-        this(onPress, icon.getSprite());
-    }
-
     public IconButton(OnPress onPress, Identifier iconSprite) {
-        this(onPress, iconSprite, AE2wtlibIcon.BUTTON_BACKGROUND.getSprite(), AE2wtlibIcon.BUTTON_BACKGROUND_HOVERED.getSprite(), AE2wtlibIcon.BUTTON_BACKGROUND_FOCUSED.getSprite(), ButtonType.SMALL);
+        this(onPress, iconSprite, AE2wtlibIcons.BUTTON_BACKGROUND, AE2wtlibIcons.BUTTON_BACKGROUND_HOVERED, AE2wtlibIcons.BUTTON_BACKGROUND_FOCUSED, ButtonType.SMALL);
     }
 
     private IconButton(OnPress onPress, Identifier icon, Identifier bg, Identifier bg_hovered, Identifier bg_focused, ButtonType type) {
@@ -56,8 +52,8 @@ public class IconButton extends Button implements ITooltip {
     }
 
     public static IconButton withAE2Background(OnPress onPress, Identifier iconSprite) {
-        return new IconButton(onPress, iconSprite, Icon.TOOLBAR_BUTTON_BACKGROUND.getSprite(), Icon.TOOLBAR_BUTTON_BACKGROUND_HOVER.getSprite(),
-                Icon.TOOLBAR_BUTTON_BACKGROUND_FOCUS.getSprite(), ButtonType.NORMAL);
+        return new IconButton(onPress, iconSprite, Icons.TOOLBAR_BUTTON_BACKGROUND, Icons.TOOLBAR_BUTTON_BACKGROUND_HOVER,
+                Icons.TOOLBAR_BUTTON_BACKGROUND_FOCUS, ButtonType.NORMAL);
     }
 
     public void setVisibility(boolean vis) {
