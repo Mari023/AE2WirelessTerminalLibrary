@@ -1,1 +1,2 @@
-
+- update to 26.4
+- implement ae2 dark mode support
