@@ -1,8 +1,8 @@
 rootProject.name = "ae2wtlib"
 pluginManagement {
     plugins {
-        id("net.neoforged.moddev") version "2.0.148"
-        id("net.neoforged.moddev.repositories") version "2.0.148"
+        id("net.neoforged.moddev") version "2.0.151"
+        id("net.neoforged.moddev.repositories") version "2.0.151"
         id("com.diffplug.spotless") version "7.0.0.BETA2"
     }
 }
