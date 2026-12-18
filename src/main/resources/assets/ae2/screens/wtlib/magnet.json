@@ -5,6 +5,13 @@
     "width": 176,
     "height": 256
   },
+  "sprites": {
+    "background_magnet": {
+      "sprite": "ae2wtlib:background_magnet",
+      "left": 5,
+      "top": 19
+    }
+  },
   "slots": {
     "AE2WTLIB_PICKUP_CONFIG": {
       "left": 8,
