@@ -3,9 +3,6 @@ package de.mari_023.ae2wtlib.api.gui;
 import java.util.Collections;
 import java.util.List;
 
-import appeng.client.gui.style.Blitter;
-import appeng.util.Icons;
-import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
@@ -13,8 +10,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
+import appeng.client.gui.style.Blitter;
 import appeng.client.gui.widgets.ITooltip;
+import appeng.util.Icons;
 
 public class IconButton extends Button implements ITooltip {
     private final Identifier icon;
@@ -39,10 +39,12 @@ public class IconButton extends Button implements ITooltip {
     }
 
     public IconButton(OnPress onPress, Identifier iconSprite) {
-        this(onPress, iconSprite, AE2wtlibIcons.BUTTON_BACKGROUND, AE2wtlibIcons.BUTTON_BACKGROUND_HOVERED, AE2wtlibIcons.BUTTON_BACKGROUND_FOCUSED, ButtonType.SMALL);
+        this(onPress, iconSprite, AE2wtlibIcons.BUTTON_BACKGROUND, AE2wtlibIcons.BUTTON_BACKGROUND_HOVERED,
+                AE2wtlibIcons.BUTTON_BACKGROUND_FOCUSED, ButtonType.SMALL);
     }
 
-    private IconButton(OnPress onPress, Identifier icon, Identifier bg, Identifier bg_hovered, Identifier bg_focused, ButtonType type) {
+    private IconButton(OnPress onPress, Identifier icon, Identifier bg, Identifier bg_hovered, Identifier bg_focused,
+            ButtonType type) {
         super(0, 0, 16, 16, Component.empty(), onPress, DEFAULT_NARRATION);
         this.icon = icon;
         this.bg = bg;
@@ -52,8 +54,8 @@ public class IconButton extends Button implements ITooltip {
     }
 
     public static IconButton withAE2Background(OnPress onPress, Identifier iconSprite) {
-        return new IconButton(onPress, iconSprite, Icons.TOOLBAR_BUTTON_BACKGROUND, Icons.TOOLBAR_BUTTON_BACKGROUND_HOVER,
-                Icons.TOOLBAR_BUTTON_BACKGROUND_FOCUS, ButtonType.NORMAL);
+        return new IconButton(onPress, iconSprite, Icons.TOOLBAR_BUTTON_BACKGROUND,
+                Icons.TOOLBAR_BUTTON_BACKGROUND_HOVER, Icons.TOOLBAR_BUTTON_BACKGROUND_FOCUS, ButtonType.NORMAL);
     }
 
     public void setVisibility(boolean vis) {

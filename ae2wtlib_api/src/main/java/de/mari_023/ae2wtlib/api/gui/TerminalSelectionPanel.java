@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import appeng.client.gui.widgets.PanelBlitter;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.Rect2i;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -14,6 +13,7 @@ import appeng.client.Point;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.ICompositeWidget;
 import appeng.client.gui.WidgetContainer;
+import appeng.client.gui.widgets.PanelBlitter;
 import appeng.client.gui.widgets.VerticalButtonBar;
 import appeng.core.network.serverbound.HotkeyPacket;
 

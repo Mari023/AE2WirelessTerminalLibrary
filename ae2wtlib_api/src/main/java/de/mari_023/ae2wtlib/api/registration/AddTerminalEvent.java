@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.MenuType;
 
 import de.mari_023.ae2wtlib.api.terminal.ItemWT;

@@ -1,7 +1,8 @@
 package de.mari_023.ae2wtlib.api.gui;
 
-import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
 import net.minecraft.resources.Identifier;
+
+import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
 
 public final class AE2wtlibIcons {
     private AE2wtlibIcons() {}

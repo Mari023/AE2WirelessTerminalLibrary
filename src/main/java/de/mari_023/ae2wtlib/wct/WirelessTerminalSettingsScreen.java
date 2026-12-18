@@ -1,6 +1,5 @@
 package de.mari_023.ae2wtlib.wct;
 
-import appeng.util.Icons;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -8,6 +7,7 @@ import appeng.client.gui.AESubScreen;
 import appeng.client.gui.widgets.AECheckbox;
 import appeng.client.gui.widgets.TabButton;
 import appeng.menu.SlotSemantics;
+import appeng.util.Icons;
 
 import de.mari_023.ae2wtlib.AE2wtlibAdditionalComponents;
 import de.mari_023.ae2wtlib.api.AE2wtlibComponents;

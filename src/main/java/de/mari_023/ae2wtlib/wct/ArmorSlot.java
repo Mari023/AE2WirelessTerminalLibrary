@@ -1,6 +1,5 @@
 package de.mari_023.ae2wtlib.wct;
 
-import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,6 +9,8 @@ import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 import appeng.menu.slot.AppEngSlot;
+
+import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 
 public class ArmorSlot extends AppEngSlot {
     private final Inventory playerInventory;

@@ -1,6 +1,5 @@
 package de.mari_023.ae2wtlib.wct.magnet_card;
 
-import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -11,6 +10,7 @@ import appeng.client.gui.implementations.AESubScreen;
 import appeng.client.gui.style.ScreenStyle;
 
 import de.mari_023.ae2wtlib.api.TextConstants;
+import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 import de.mari_023.ae2wtlib.api.gui.IconButton;
 
 public class MagnetScreen extends AEBaseScreen<MagnetMenu> {
@@ -44,7 +44,8 @@ public class MagnetScreen extends AEBaseScreen<MagnetMenu> {
             }
         });
 
-        widgets.add("copy_up", new IconButton(_ -> menu.copyUp(), AE2wtlibIcons.UP).withTooltip(TextConstants.COPY_PICKUP));
+        widgets.add("copy_up",
+                new IconButton(_ -> menu.copyUp(), AE2wtlibIcons.UP).withTooltip(TextConstants.COPY_PICKUP));
 
         widgets.add("copy_down",
                 new IconButton(_ -> menu.copyDown(), AE2wtlibIcons.DOWN).withTooltip(TextConstants.COPY_INSERT));

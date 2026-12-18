@@ -3,8 +3,6 @@ package de.mari_023.ae2wtlib.api.gui;
 import java.util.List;
 import java.util.function.Supplier;
 
-import appeng.client.gui.widgets.PanelBlitter;
-import appeng.core.AppEng;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.renderer.Rect2i;
@@ -17,7 +15,9 @@ import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.Upgrades;
 import appeng.client.Point;
 import appeng.client.gui.*;
+import appeng.client.gui.widgets.PanelBlitter;
 import appeng.client.gui.widgets.Scrollbar;
+import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
 import appeng.menu.slot.AppEngSlot;
 
@@ -48,7 +48,8 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
         tooltips = Upgrades.getTooltipLinesForMachine(upgradeableObject.getUpgrades().getUpgradableItem());
         tooltips.addFirst(GuiText.CompatibleUpgrades.text());
 
-        scrollbar = widgets.addScrollBar("upgradeScrollbar", Scrollbar.SMALL.withTrack(AppEng.makeId("inset"), SCROLLBAR_TRACK_WIDTH));
+        scrollbar = widgets.addScrollBar("upgradeScrollbar",
+                Scrollbar.SMALL.withTrack(AppEng.makeId("inset"), SCROLLBAR_TRACK_WIDTH));
         scrollbar.setCaptureMouseWheel(false);
         setScrollbarRange();
     }

@@ -3,11 +3,11 @@ package de.mari_023.ae2wtlib.api.registration;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.Codec;
 
-import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
@@ -32,8 +32,8 @@ public class WTDefinitionBuilder {
     private final String translationKey;
     private int upgradeCount;
 
-    WTDefinitionBuilder(AddTerminalEvent event, String terminalName,
-            WTDefinition.WTMenuHostFactory wTMenuHostFactory, MenuType<?> menuType, ItemWT item, Identifier iconSprite) {
+    WTDefinitionBuilder(AddTerminalEvent event, String terminalName, WTDefinition.WTMenuHostFactory wTMenuHostFactory,
+            MenuType<?> menuType, ItemWT item, Identifier iconSprite) {
         this.event = event;
         this.name = terminalName;
         this.wTMenuHostFactory = wTMenuHostFactory;

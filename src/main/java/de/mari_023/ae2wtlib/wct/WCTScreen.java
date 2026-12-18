@@ -2,9 +2,6 @@ package de.mari_023.ae2wtlib.wct;
 
 import java.util.Objects;
 
-import appeng.client.gui.style.Blitter;
-import appeng.util.Icons;
-import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
@@ -14,9 +11,12 @@ import net.minecraft.world.entity.player.Inventory;
 
 import appeng.client.gui.AESlotWidget;
 import appeng.client.gui.me.items.CraftingTermScreen;
+import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.ScreenStyle;
+import appeng.util.Icons;
 
 import de.mari_023.ae2wtlib.api.TextConstants;
+import de.mari_023.ae2wtlib.api.gui.AE2wtlibIcons;
 import de.mari_023.ae2wtlib.api.gui.IconButton;
 import de.mari_023.ae2wtlib.api.gui.ScrollingUpgradesPanel;
 import de.mari_023.ae2wtlib.api.terminal.IUniversalTerminalCapable;
