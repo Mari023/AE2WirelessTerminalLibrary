@@ -3,11 +3,9 @@ package de.mari_023.ae2wtlib.api.gui;
 import java.util.List;
 import java.util.function.Supplier;
 
-import appeng.client.gui.style.SlotBackground;
-import appeng.client.gui.style.SlotBackgroundRenderer;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
@@ -18,6 +16,8 @@ import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.Upgrades;
 import appeng.client.Point;
 import appeng.client.gui.*;
+import appeng.client.gui.style.SlotBackground;
+import appeng.client.gui.style.SlotBackgroundRenderer;
 import appeng.client.gui.widgets.PanelBlitter;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.AppEng;
@@ -45,7 +45,7 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
     private final List<Component> tooltips;
 
     public ScrollingUpgradesPanel(List<Slot> slots, IUpgradeableObject upgradeableObject, WidgetContainer widgets,
-                                  Supplier<IUpgradeInventory> upgrades) {
+            Supplier<IUpgradeInventory> upgrades) {
         this.slots = slots;
         this.upgrades = upgrades;
         tooltips = Upgrades.getTooltipLinesForMachine(upgradeableObject.getUpgrades().getUpgradableItem());
@@ -86,8 +86,7 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
      * Changes where the panel is positioned. Coordinates are relative to the current screen's origin.
      */
     @Override
-    public void setSize(int width, int height) {
-    }
+    public void setSize(int width, int height) {}
 
     /**
      * The overall bounding box in screen coordinates.
