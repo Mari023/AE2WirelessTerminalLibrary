@@ -3,6 +3,9 @@ package de.mari_023.ae2wtlib.api.gui;
 import java.util.List;
 import java.util.function.Supplier;
 
+import appeng.client.gui.style.SlotBackground;
+import appeng.client.gui.style.SlotBackgroundRenderer;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.renderer.Rect2i;
@@ -42,7 +45,7 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
     private final List<Component> tooltips;
 
     public ScrollingUpgradesPanel(List<Slot> slots, IUpgradeableObject upgradeableObject, WidgetContainer widgets,
-            Supplier<IUpgradeInventory> upgrades) {
+                                  Supplier<IUpgradeInventory> upgrades) {
         this.slots = slots;
         this.upgrades = upgrades;
         tooltips = Upgrades.getTooltipLinesForMachine(upgradeableObject.getUpgrades().getUpgradableItem());
@@ -83,7 +86,8 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
      * Changes where the panel is positioned. Coordinates are relative to the current screen's origin.
      */
     @Override
-    public void setSize(int width, int height) {}
+    public void setSize(int width, int height) {
+    }
 
     /**
      * The overall bounding box in screen coordinates.
@@ -130,6 +134,17 @@ public class ScrollingUpgradesPanel implements ICompositeWidget {
     public void addBackgroundPanels(PanelBlitter panels) {
         var b = getBounds();
         panels.addBounds(b.getX(), b.getY(), b.getWidth(), b.getHeight());
+    }
+
+    @Override
+    public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
+        var slotBackgrounds = new SlotBackgroundRenderer();
+        for (var slot : slots) {
+            if (slot.isActive()) {
+                slotBackgrounds.add(SlotBackground.DEFAULT, slot.x, slot.y, 1);
+            }
+        }
+        slotBackgrounds.render(guiGraphics, bounds.getX(), bounds.getY());
     }
 
     @Nullable
