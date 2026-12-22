@@ -14,6 +14,7 @@ import appeng.menu.SlotSemantics;
 import de.mari_023.ae2wtlib.api.gui.AE2wtlibSlotSemantics;
 import de.mari_023.ae2wtlib.api.gui.ScrollingUpgradesPanel;
 import de.mari_023.ae2wtlib.api.gui.TerminalSelectionPanel;
+import de.mari_023.ae2wtlib.api.mixin.WidgetContainerAccessor;
 import de.mari_023.ae2wtlib.api.registration.WTDefinition;
 
 public interface IUniversalTerminalCapable {
@@ -54,6 +55,7 @@ public interface IUniversalTerminalCapable {
      * @param menu    the menu corresponding to this screen
      */
     default ScrollingUpgradesPanel addUpgradePanel(WidgetContainer widgets, AEBaseMenu menu) {
+        ((WidgetContainerAccessor) widgets).getCompositeWidgets().remove("upgrades");
         var upgrades = new ArrayList<>(menu.getSlots(AE2wtlibSlotSemantics.SINGULARITY));
         upgrades.addAll(menu.getSlots(SlotSemantics.UPGRADE));
         var panel = new ScrollingUpgradesPanel(upgrades, getHost(), widgets, () -> getHost().getUpgrades());
