@@ -15,6 +15,8 @@
   "gui.ae2wtlib.magnetcard.desc.me_no_magnet": "Ímã Desligado, Coletar para o ME",
   "gui.ae2wtlib.cycle_terminal.desc": "Abrir %s",
   "gui.ae2wtlib.cycle_terminal.desc1": "Clique com o botão direito para abrir %s",
+  "gui.ae2wtlib.current_terminal": "Terminal Atual: %s",
+  "gui.ae2wtlib.terminal_empty": "Este terminal não contém nenhum outro terminal",
   "gui.ae2wtlib.magnetcard.hotkey": "Cartão Magnético: %s",
   "gui.ae2wtlib.restock": "Reabastecer: %s",
   "gui.ae2wtlib.off": "Desligado",
@@ -49,5 +51,6 @@
   "key.ae2.ae2wtlib_magnet": "Alternar Cartão Magnético",
   "key.ae2.ae2wtlib_stow": "Guardar pilha da mão no Sistema ME",
 
-  "ae2wtlib.configuration.magnet_card_range": "Alcance do Cartão Magnético"
+  "ae2wtlib.configuration.magnet_card_range": "Alcance do Cartão Magnético",
+  "ae2wtlib.configuration.always_show_terminal_selector": "Sempre Mostrar o Seletor do Terminal Universal"
 }
