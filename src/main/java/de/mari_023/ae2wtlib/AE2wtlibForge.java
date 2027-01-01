@@ -4,6 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
@@ -24,6 +25,9 @@ import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowNockEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -33,6 +37,7 @@ import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
 import de.mari_023.ae2wtlib.api.AE2wtlibAPI;
 import de.mari_023.ae2wtlib.api.terminal.ItemWT;
 import de.mari_023.ae2wtlib.networking.*;
+import de.mari_023.ae2wtlib.wct.magnet_card.MagnetHandler;
 
 @Mod(AE2wtlibAPI.MOD_NAME)
 @EventBusSubscriber
@@ -161,6 +166,23 @@ public class AE2wtlibForge {
         ItemStack projectile = player.getProjectile(event.getBow());
         AE2wtlibEvents.restock(player, projectile, projectile, (_) -> {
         });
+    }
+
+    @SubscribeEvent
+    public static void handle(LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof ServerLevel level)
+            MagnetHandler.handleLevelTick(level);
+    }
+
+    @SubscribeEvent
+    public static void handle(LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level)
+            MagnetHandler.clearLevel(level);
+    }
+
+    @SubscribeEvent
+    public static void handle(ServerStoppedEvent event) {
+        MagnetHandler.clearAll();
     }
 
     @SubscribeEvent
